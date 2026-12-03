@@ -1,0 +1,13 @@
+input_dir = "data"
+database = "result/hireflow.sqlite"
+reports = "result/runs"
+as_of = "2026-10-19"
+stale_vacancy_days = 90
+stalled_application_days = 30
+
+[files]
+employers = "employers.csv"
+vacancies_batch1 = "vacancies_batch1.csv"
+vacancies_batch2 = "vacancies_batch2.json"
+candidates = "candidates.csv"
+applications = "applications.ndjson"

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="482" viewBox="0 0 1360 482" role="img" aria-labelledby="name summary">
+  <title id="name">Логическая модель HireFlow</title>
+  <desc id="summary">Работодатель публикует вакансии. Вакансия и кандидат могут иметь несколько откликов. Каждый отклик принадлежит одной вакансии и одному кандидату.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, sans-serif; fill: #192735; }
+      .heading { font-size: 38px; font-weight: 700; }
+      .lead { font-size: 19px; fill: #415865; }
+      .entity { font-family: monospace; font-size: 21px; font-weight: 700; fill: #155a5f; }
+      .attr { font-family: monospace; font-size: 16px; }
+      .note { font-size: 16px; fill: #415865; }
+      .mult { font-size: 15px; font-weight: 700; text-anchor: middle; fill: #155a5f; }
+      .box { fill: #ffffff; stroke: #a9c5c7; stroke-width: 1.5; }
+      .edge { fill: none; stroke: #4b787a; stroke-width: 2; }
+      .divider { stroke: #dbe8e8; }
+    </style>
+  </defs>
+  <rect width="1360" height="482" fill="#f4f8f8"/>
+  <rect width="1360" height="8" fill="#155a5f"/>
+  <text x="45" y="67" class="heading">Логическая модель HireFlow</text>
+  <text x="45" y="105" class="lead">Четыре сущности и три связи «один ко многим»</text>
+
+  <rect class="box" x="45" y="164" width="245" height="200" rx="8"/>
+  <text class="entity" x="65" y="203">employers</text>
+  <path class="divider" d="M65 219 H270"/>
+  <text class="attr" x="65" y="248">PK  employer_id</text>
+  <text class="attr" x="65" y="275">    name</text>
+  <text class="note" x="65" y="329">Один работодатель</text>
+
+  <rect class="box" x="362" y="164" width="260" height="200" rx="8"/>
+  <text class="entity" x="382" y="203">vacancies</text>
+  <path class="divider" d="M382 219 H602"/>
+  <text class="attr" x="382" y="248">PK  vacancy_id</text>
+  <text class="attr" x="382" y="275">FK  employer_id</text>
+  <text class="attr" x="382" y="302">    category, region</text>
+  <text class="note" x="382" y="329">Версии из CSV и JSON</text>
+
+  <rect class="box" x="694" y="164" width="281" height="200" rx="8"/>
+  <text class="entity" x="714" y="203">applications</text>
+  <path class="divider" d="M714 219 H955"/>
+  <text class="attr" x="714" y="248">PK  application_id</text>
+  <text class="attr" x="714" y="275">FK  vacancy_id</text>
+  <text class="attr" x="714" y="300">FK  candidate_id</text>
+  <text class="attr" x="714" y="325">    applied_at, stage</text>
+  <text class="note" x="714" y="348">Один отклик с историей стадий</text>
+
+  <rect class="box" x="1047" y="164" width="268" height="200" rx="8"/>
+  <text class="entity" x="1067" y="203">candidates</text>
+  <path class="divider" d="M1067 219 H1295"/>
+  <text class="attr" x="1067" y="248">PK  candidate_id</text>
+  <text class="note" x="1067" y="329">Один кандидат</text>
+
+  <path class="edge" d="M290 253 H362 M622 253 H694 M975 253 H1047"/>
+  <text class="mult" x="304" y="244">1</text>
+  <text class="mult" x="344" y="244">0..*</text>
+  <text class="mult" x="636" y="244">1</text>
+  <text class="mult" x="676" y="244">0..*</text>
+  <text class="mult" x="995" y="244">0..*</text>
+  <text class="mult" x="1032" y="244">1</text>
+
+  <text class="note" x="45" y="411">PK — первичный ключ. FK — внешний ключ. Каждое событие истории связывается с одним откликом.</text>
+  <text class="note" x="45" y="441">В аналитическом справочнике кандидатов используется только технический candidate_id.</text>
+</svg>
