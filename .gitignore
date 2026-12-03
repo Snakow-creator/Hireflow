@@ -1,4 +1,55 @@
-.venv/
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100/
+.Trashes/
+.fseventsd/
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.stackdump
+
+# Python bytecode and packaging
 __pycache__/
+*.py[cod]
+*$py.class
+/build/
+/dist/
+*.egg-info/
+*.egg
+
+# Python virtual environments
+.venv/
+venv/
+/env/
+/ENV/
+
+# Python tools and coverage
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.tox/
+.nox/
+.coverage
+.coverage.*
+/coverage.xml
+/htmlcov/
+
+# Local environment settings
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+
+# HireFlow inputs and outputs
 data/
 result/
